@@ -1,0 +1,19 @@
+[project]
+name = "py-htmx"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Garrett Jones", email = "garretcj2010@hotmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "flask>=3.1.1",
+]
+
+[project.scripts]
+py-htmx = "py_htmx.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
