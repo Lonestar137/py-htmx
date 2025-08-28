@@ -6,6 +6,10 @@
     "system1": {
       "status": "OK",
       "last_run": 1756348439,
+      "storage": {
+        "used": 70.0,
+        "desired_free": "20gb"
+      },
       "children": [
         {"node1": {
             "status": "OK"
@@ -24,6 +28,10 @@
     "system2": {
       "status": "WARNING",
       "last_run": 1756348439,
+      "storage": {
+        "used": 30.0,
+        "desired_free": "20gb"
+      },
       "children": [
         {"nodexyz1": {
             "status": "WARNING"
@@ -42,6 +50,10 @@
     "system3": {
       "status": "DOWN",
       "last_run": 1756348439,
+      "storage": {
+        "used": 50.0,
+        "desired_free": "20gb"
+      },
       "children": [
         {"nodexyz1": {
             "status": "WARNING"

@@ -5,6 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="{{ url_for('static', filename='output.css') }}">
 </head>
+<!-- Gauge -->
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  {% for system_name, sys_info in systems.items() %}
+    var options{{ loop.index }} = {
+      chart: {
+        height: 160,
+        type: 'radialBar',
+        sparkline: {
+          enabled: true
+        }
+      },
+      plotOptions: {
+        radialBar: {
+          hollow: {
+            size: '70%',
+          },
+          dataLabels: {
+            name: { show: false },
+            value: {
+              formatter: function(val) {
+                return val + '% Used'
+              },
+              color: '#000',
+              fontSize: '16px',
+              show: true
+            }
+          }
+        }
+      },
+      colors: ['#3b82f6'],  // Tailwind blue-500
+      series: [{{ sys_info.storage.used }}],
+      labels: ['Storage Used']
+    };
+    var chart{{ loop.index }} = new ApexCharts(document.querySelector("#storage-gauge-{{ loop.index }}"), options{{ loop.index }});
+    chart{{ loop.index }}.render();
+  {% endfor %}
+});
+</script>
+<!-- End Gauge -->
+
 <body>
   <h1 class="text-3xl font-bold underline text-green-400">
     Hello world!
@@ -29,7 +71,17 @@
     {% for system_name, sys_info in systems.items() %}
       <div class="max-w-sm rounded overflow-hidden shadow-lg bg-white p-6 mx-auto">
         <div class="font-bold text-xl mb-2">{{ system_name }}</div>
-        <p class="mb-2">Status: <span class="font-semibold">{{ sys_info.status }}</span></p>
+        <p class="mb-2">Status:
+          {% if sys_info.status == "OK" %}
+          <span class="font-semibold text-green-400">
+          {% elif sys_info.status == "WARNING" %}
+          <span class="font-semibold text-yellow-400">
+          {% elif sys_info.status == "DOWN" %}
+          <span class="font-semibold text-red-400">
+          {%endif%}
+          {{ sys_info.status }}
+          </span>
+        </p>
         <ul class="mb-2">
           {% for child in sys_info.children %}
             {% for node_name, node_info in child.items() %}
@@ -38,6 +90,12 @@
           {% endfor %}
         </ul>
         <p class="text-xs text-gray-400">Last run: {{ sys_info.last_run }}</p>
+
+        <!-- Gauge -->
+        <div id="storage-gauge-{{ loop.index }}" class="w-40 h-40 mx-auto"></div>
+        <p class="text-xs text-gray-400">Desired Free: {{ sys_info.storage.desired_free }}</p>
+        <!-- EndGauge -->
+
       </div>
     {% endfor %}
   </div>
