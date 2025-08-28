@@ -1,0 +1,61 @@
+{
+  "settings": {
+    "exclude_systems": []
+  },
+  "systems": {
+    "system1": {
+      "status": "OK",
+      "last_run": 1756348439,
+      "children": [
+        {"node1": {
+            "status": "OK"
+          }
+        },
+        {"node2": {
+            "status": "OK"
+          }
+        },
+        {"node3": {
+            "status": "OK"
+          }
+        }
+      ]
+    },
+    "system2": {
+      "status": "WARNING",
+      "last_run": 1756348439,
+      "children": [
+        {"nodexyz1": {
+            "status": "WARNING"
+          }
+        },
+        {"nodexyz2": {
+            "status": "WARNING"
+          }
+        },
+        {"nodexyz3": {
+            "status": "OK"
+          }
+        }
+      ]
+    },
+    "system3": {
+      "status": "DOWN",
+      "last_run": 1756348439,
+      "children": [
+        {"nodexyz1": {
+            "status": "WARNING"
+          }
+        },
+        {"nodexyz2": {
+            "status": "WARNING"
+          }
+        },
+        {"nodexyz3": {
+            "status": "DOWN"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -9,6 +9,40 @@
   <h1 class="text-3xl font-bold underline text-green-400">
     Hello world!
   </h1>
+
+  <!-- <ul> -->
+    <!-- {% for system_name, sys_info in systems.items() %} -->
+      <!-- <li> -->
+        <!-- <strong>{{ system_name }}:</strong> Status = {{ sys_info.status }} -->
+        <!-- <ul> -->
+          <!-- {% for child in sys_info.children %} -->
+            <!-- {% for node_name, node_info in child.items() %} -->
+              <!-- <li>{{ node_name }}: Status = {{ node_info.status }}</li> -->
+            <!-- {% endfor %} -->
+          <!-- {% endfor %} -->
+        <!-- </ul> -->
+      <!-- </li> -->
+    <!-- {% endfor %} -->
+  <!-- </ul> -->
+
+  <div class="flex flex-wrap justify-center gap-6 my-8">
+    {% for system_name, sys_info in systems.items() %}
+      <div class="max-w-sm rounded overflow-hidden shadow-lg bg-white p-6 mx-auto">
+        <div class="font-bold text-xl mb-2">{{ system_name }}</div>
+        <p class="mb-2">Status: <span class="font-semibold">{{ sys_info.status }}</span></p>
+        <ul class="mb-2">
+          {% for child in sys_info.children %}
+            {% for node_name, node_info in child.items() %}
+              <li class="text-gray-700">{{ node_name }}: <span class="font-semibold">{{ node_info.status }}</span></li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+        <p class="text-xs text-gray-400">Last run: {{ sys_info.last_run }}</p>
+      </div>
+    {% endfor %}
+  </div>
+
+
 </body>
 </html>
 
